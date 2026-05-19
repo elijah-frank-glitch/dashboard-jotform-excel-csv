@@ -1,0 +1,52 @@
+INSTRUCCIONES PARA USAR EL DASHBOARD
+
+1. Mantén todos estos archivos en la misma carpeta:
+   - abrir-dashboard.bat
+   - index.html
+   - app.js
+   - styles.css
+   - server.mjs
+   - vendor/xlsx.full.min.js
+   - datos_prueba-1.xlsx si quieres incluir un archivo base
+
+2. Haz doble clic en abrir-dashboard.bat.
+
+3. Se abrirá el dashboard en el navegador:
+   http://127.0.0.1:5173
+
+4. Desde el dashboard puedes:
+   - Importar Excel o CSV
+   - Editar los datos en la tabla
+   - Ver métricas y gráficos actualizados
+   - Filtrar por búsqueda o BOX
+   - Agregar o eliminar filas
+   - Exportar CSV o Excel
+   - Ver la última fecha y hora de modificación
+   - Eliminar los datos cargados antes de importar otro archivo
+
+5. Si importas un archivo con una cédula que ya existe,
+   el dashboard actualiza esa fila con los datos más recientes.
+
+   Si no quieres mezclar el nuevo archivo con datos anteriores,
+   usa primero el botón "Eliminar datos" y luego importa el Excel/CSV.
+
+6. Regla automática:
+   El campo "Terms and Conditions" se calcula así:
+   - "Aceptado" si el BOX no es 0 y el código IA tiene valor.
+   - "No Aceptado" si el BOX es 0, si el código IA es 0,
+     o si el código IA está vacío / solo tiene espacios.
+
+7. Si aparece un mensaje diciendo que falta Node.js:
+   instala Node.js LTS desde https://nodejs.org/
+   y vuelve a abrir abrir-dashboard.bat.
+
+   Alternativa si no pueden instalar Node.js:
+   abrir index.html directamente en el navegador y usar
+   el botón Importar Excel/CSV. En ese modo el archivo base
+   puede no cargarse automáticamente por seguridad del navegador.
+
+IMPORTANTE
+
+Los cambios se guardan localmente en el navegador de cada persona.
+No se sincronizan entre computadoras. Para compartir datos actualizados,
+usa Exportar Excel o Exportar CSV y envía ese archivo.

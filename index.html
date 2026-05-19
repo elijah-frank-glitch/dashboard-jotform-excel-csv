@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Jotform CSV Excel</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="vendor/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="section-label">Panel local</p>
+          <h1>Dashboard de registros Jotform</h1>
+        </div>
+        <div class="actions">
+          <label class="file-button" for="fileInput">Importar Excel/CSV</label>
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,text/csv" />
+          <button id="exportCsvBtn" type="button">Exportar CSV</button>
+          <button id="exportXlsxBtn" type="button">Exportar Excel</button>
+        </div>
+      </header>
+
+      <section class="status-row" aria-live="polite">
+        <div class="status-stack">
+          <div id="statusText">Cargando datos iniciales...</div>
+          <div id="lastModifiedText">Última modificación: sin cambios registrados</div>
+        </div>
+        <div class="status-actions">
+          <button id="resetBtn" type="button">Restaurar archivo base</button>
+          <button id="clearDataBtn" class="danger-button" type="button">Eliminar datos</button>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Resumen">
+        <article class="metric">
+          <span>Total</span>
+          <strong id="totalMetric">0</strong>
+        </article>
+        <article class="metric">
+          <span>BOX activos</span>
+          <strong id="boxMetric">0</strong>
+        </article>
+        <article class="metric">
+          <span>Códigos IA</span>
+          <strong id="codeMetric">0</strong>
+        </article>
+        <article class="metric">
+          <span>Sin código</span>
+          <strong id="missingMetric">0</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <h2>Registros por BOX</h2>
+            <span id="chartCount">0 grupos</span>
+          </div>
+          <div id="boxChart" class="bar-chart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Calidad de datos</h2>
+            <span id="qualityScore">0%</span>
+          </div>
+          <div class="quality-list">
+            <div>
+              <span>Cédulas únicas</span>
+              <strong id="uniqueCedulas">0</strong>
+            </div>
+            <div>
+              <span>Términos aceptados</span>
+              <strong id="termsAccepted">0</strong>
+            </div>
+            <div>
+              <span>Códigos repetidos</span>
+              <strong id="duplicateCodes">0</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="table-panel">
+        <div class="table-toolbar">
+          <div>
+            <h2>Datos editables</h2>
+            <p id="visibleCount">0 registros visibles</p>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Buscar por nombre, cédula o código" />
+            <select id="boxFilter" aria-label="Filtrar por BOX">
+              <option value="">Todos los BOX</option>
+            </select>
+            <button id="addRowBtn" type="button">Agregar fila</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="tableHead"></tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

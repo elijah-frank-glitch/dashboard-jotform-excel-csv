@@ -1,0 +1,80 @@
+INSTRUCCIONES PARA USAR LA MACRO DEL DASHBOARD EN EXCEL
+
+Objetivo:
+Crear una hoja "Dashboard" dentro del mismo Excel para ver:
+- Total de personas registradas
+- Total de personas que hicieron el entregable
+- Pendientes
+- Porcentaje de entrega
+- Personas y entregables por BOX
+- Gráfico por BOX
+
+Definición de "entregable":
+La macro considera que una persona hizo el entregable si la columna
+"Ingrese el código generado que dirige hacia su asistente de IA"
+tiene un valor distinto de vacío y distinto de 0.
+
+PASOS:
+
+1. Abre el archivo Excel.
+
+2. Guarda una copia como archivo habilitado para macros:
+   Archivo > Guardar como > Tipo: Libro de Excel habilitado para macros (*.xlsm)
+
+3. Presiona ALT + F11 para abrir el Editor de VBA.
+
+4. En el menú superior:
+   Insertar > Módulo
+
+5. Copia todo el código del archivo:
+   macro_dashboard_jotform.bas
+
+6. Pégalo en el módulo nuevo.
+
+   Importante:
+   Si alguna vez ves una línea que empieza con Attribute VB_Name,
+   elimínala antes de ejecutar la macro. Esa línea solo sirve cuando
+   se importa un archivo .bas directamente, no cuando se copia y pega.
+
+7. Cierra el editor de VBA.
+
+8. En Excel presiona ALT + F8.
+
+9. Ejecuta la macro:
+   CrearDashboardJotform
+
+10. Cada vez que edites datos en Sheet1, puedes actualizar el dashboard con:
+    ALT + F8 > ActualizarDashboardJotform
+
+ACTUALIZACIÓN EN TIEMPO REAL
+
+Para que el dashboard se actualice automáticamente cada vez que cambies un dato:
+
+1. Presiona ALT + F11.
+2. En el panel izquierdo, busca Microsoft Excel Objects.
+3. Haz doble clic en la hoja donde están los datos, normalmente "Sheet1".
+4. Pega el código del archivo:
+   evento_tiempo_real_sheet1.txt
+5. Guarda el archivo como .xlsm.
+
+Con esto, cuando edites nombres, BOX, códigos IA, cédulas o cualquier dato
+en Sheet1, la hoja Dashboard se recalcula automáticamente.
+
+OPCIONAL: ACTUALIZACIÓN MÁS AUTOMÁTICA
+
+Si quieres que se actualice al guardar el archivo:
+
+1. Presiona ALT + F11.
+2. Haz doble clic en "ThisWorkbook".
+3. Pega este código:
+
+Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
+    ActualizarDashboardJotform
+End Sub
+
+4. Guarda el archivo como .xlsm.
+
+NOTA:
+La actualización por cada edición funciona bien para archivos pequeños o medianos.
+Si luego tienes miles de filas y Excel se pone lento, conviene usar la actualización
+manual con ALT + F8 o la actualización automática al guardar.

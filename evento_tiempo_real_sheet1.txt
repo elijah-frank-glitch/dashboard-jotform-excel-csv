@@ -1,0 +1,9 @@
+Private Sub Worksheet_Change(ByVal Target As Range)
+    On Error GoTo Salida
+
+    Application.EnableEvents = False
+    ActualizarDashboardJotform
+
+Salida:
+    Application.EnableEvents = True
+End Sub

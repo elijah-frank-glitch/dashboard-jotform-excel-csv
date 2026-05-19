@@ -1,0 +1,10 @@
+Dashboard_Jotform_App/
+Dashboard_Jotform_App.zip
+.chrome-profile/
+.edge-profile/
+*.xlsm
+~$*
+
+# Evita publicar archivos reales descargados de formularios.
+datos_prueba-1.xlsx
+
